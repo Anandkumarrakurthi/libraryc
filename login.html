@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color:white;
+}
+
+.nav{
+    display:flex;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    align-items:center;
+    padding:15px 20px;
+    justify-content:space-between;
+    z-index:1000;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+.menu{
+    display:flex;
+    gap:20px;
+    margin-right:40px;
+}
+.menu a{
+    text-decoration:none;
+    color:white;
+}
+
+.wrapper{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:60px;
+}
+
+#form{
+    width:350px;
+    padding:25px;
+    border-radius:15px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    background: linear-gradient(45deg, #00eaff, #0072ff);
+    color:white;
+    cursor:pointer;
+}
+
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:auto;
+}
+</style>
+
+</head>
+<body>
+
+<div class="nav">
+    <h2>Library</h2>
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="login.html">Admin</a>
+    </div>
+</div>
+
+<div class="wrapper">
+    <form action="dashboard.html" method="POST">
+    <div id="form">
+        <h2>Admin Login</h2>
+        <input placeholder="Username"id="uname"><br><br>
+        <input type="password" placeholder="Password" id="pass"><br><br>
+        <button type="button" onclick="passkey()">Login</button>
+    </div>
+    </form>
+</div>
+
+<footer>
+<p>© 2026 Smt B Seetha Polytechnic Library | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
+  <script>
+function passkey() {
+    let uname = document.getElementById("uname").value;
+    let pass = document.getElementById("pass").value;
+
+    if (uname === "admin" && pass === "admin123") {
+       alert("login succesfully");
+       window.location.href = "dashboard.html";
+    } else {
+        alert("Invalid credentials");
+    }
+}
+</script>
